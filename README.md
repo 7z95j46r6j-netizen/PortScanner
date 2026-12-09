@@ -12,7 +12,7 @@ The port parser turns individual entries and ranges into a sorted list without d
 The main concepts I can discuss are TCP connectivity, exception handling, concurrency and the separation of interface code from network logic. A useful future improvement would be stricter input validation and clearer distinctions between refused connections and timeouts.
 
 ## My contribution and development process
-I worked on this project as the leader of a two-member team. We spent approximately 15 days on each project, working around 1.5 hours a day and making changes as needed. My teammate contributed online research, ideas and code modifications. ChatGPT generated code and assisted our development; this was a collaborative, AI-assisted project, not an independently authored implementation.
+I worked on this project as the leader of a two-member team. We spent approximately 15 days on each project, working around 1.5 hours a day and making changes as needed. My teammate contributed online research, ideas and code modifications. AI assisted our development.
 
 ## Technical reference
 
