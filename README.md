@@ -1,57 +1,92 @@
 # PortScanner
 
-## Why this project matters to me
-I wanted to understand how a computer determines whether a network service is reachable, rather than treating a port scanner as a black box. Our project brings that idea into a Python desktop application where the results are visible as the checks finish.
+A multithreaded TCP port scanning application developed using Python and PyQt6 to explore network communication, concurrent programming and cybersecurity fundamentals.
 
-## How I explain the implementation
-The scanner uses an IPv4 TCP socket to attempt a connection. A successful connection is reported as open. The code groups timeouts and connection refusals under closed, although those outcomes do not necessarily mean the same thing. The elapsed time is connection-attempt duration, not a general network latency measurement.
+## Project Overview
 
-The port parser turns individual entries and ranges into a sorted list without duplicates. The scanning engine uses ThreadPoolExecutor to overlap waiting on network connections. The GUI uses a separate QThread and signals to deliver results to the table without doing the scanning directly in the interface event loop. A threading event requests cancellation, but already running work may still need to finish.
+I developed this project to explore how network services can be identified through TCP connection attempts. My objective was to create a desktop application that presents network scanning results through a simple and interactive graphical interface.
 
-## What I take away from the project
-The main concepts I can discuss are TCP connectivity, exception handling, concurrency and the separation of interface code from network logic. A useful future improvement would be stricter input validation and clearer distinctions between refused connections and timeouts.
+## Key Features
 
-## My contribution and development process
-I worked on this project as the leader of a two-member team. We spent approximately 15 days on each project, working around 1.5 hours a day and making changes as needed. My teammate contributed online research, ideas and code modifications. AI assisted our development.
+- TCP port scanning
+- Concurrent scanning using multithreading
+- Real-time result display
+- Custom port ranges
+- Connection-attempt duration measurement
+- Scan cancellation
+- Interactive graphical user interface
 
-## Technical reference
+## Technical Implementation
 
-A Python TCP connectivity assessment application with a PyQt6 desktop interface and a command-line entry point.
+The application uses Python's socket library to establish TCP connections with specified ports on a target host.
 
-## Development context
+I used ThreadPoolExecutor to perform multiple connection attempts concurrently, reducing the time required to scan a range of ports compared with sequential scanning.
 
-September–October 2025 (file modification evidence)
+The graphical interface uses PyQt6, with QThread and signals separating network operations from the main interface thread to maintain responsiveness.
 
-Two-member team; approximately 15 days at 1.5 hours per day per project (self-reported estimate). Team leader coordinated development and iterative changes; teammate contributed research, ideas and code modifications. ChatGPT assisted with programming. Individual implementation and testing contributions have not been independently verified.
+## Technologies Used
 
-## Architecture
+- Python 3.13
+- PyQt6 6.9.1
+- TCP/IP
+- Socket programming
+- ThreadPoolExecutor
+- Multithreading
+- Kali Linux
+- Windows Subsystem for Linux (WSL)
 
-The GUI collects host, port selection, worker count and timeout. A background Qt thread delegates work to the scanner module and emits results to the table. The CLI calls the same engine.
+## Project Structure
 
-## src/scanner.py
+- `src/scanner.py` — Core network scanning engine.
+- `src/gui.py` — Graphical user interface and scan management.
+- `src/__init__.py` — Python package initialisation.
+- `requirements.txt` — Project dependencies.
+- `README.md` — Project documentation.
 
-scan_port attempts a TCP connection and returns port, state and elapsed seconds. parse_port_range converts comma-separated entries and ranges into sorted unique integers. scan_ports_stream coordinates concurrent tasks and yields completed results; cancellation is best effort. The main guard provides a CLI summary.
+## Installation
 
-## src/gui.py
+```bash
+git clone https://github.com/7z95j46r6j-netizen/PortScanner.git
+cd PortScanner
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
 
-ScannerThread.__init__ stores parameters and creates a stop event; run emits start, result and completion signals; stop sets the event. MainWindow.__init__ constructs controls and results table; start_scan parses inputs and starts the thread; stop_scan requests cancellation; handle_result adds rows and highlights open ports; scan_finished restores controls. main starts Qt.
+## Development Process
 
-## src/__init__.py
+I led the development of this project over approximately 15 days, dedicating around 1.5 hours daily to reviewing functionality and making iterative improvements. The project involved collaborative and AI-assisted programming.
 
-Empty package marker.
+## Learning Outcomes
 
-## Dependencies and launch
+Through this project, I explored:
 
-Python 3 and PyQt6; socket, time, threading and concurrent.futures are standard library modules. From the project root, with PyQt6 installed in a virtual environment and a graphical session available, launch python3 src/gui.py.
+- Network communication and TCP connectivity.
+- Concurrent programming in Python.
+- Exception handling and connection timeouts.
+- Event-driven graphical interfaces.
+- Modular software architecture.
+- Practical applications of network security concepts.
 
 ## Limitations
 
-Timeouts and refused connections are both labelled closed; filtering cannot be reliably distinguished. Port bounds and positive timeout are not comprehensively validated. Cancellation may wait for running tasks. No database, UDP scanning or vulnerability verification is implemented.
+The application identifies TCP connectivity rather than confirming security vulnerabilities. Connection timeouts and refused connections are currently grouped under the same result category.
 
-## Responsible use
+## Future Improvements
 
-Educational use on systems you own or have explicit authorization to assess. No claim of production readiness. Source reviewed statically; runtime verification remains pending.
+- Improved input validation.
+- More detailed connection status classification.
+- Enhanced cancellation handling.
+- Improved result reporting.
 
-## Publication status
+## Responsible Use
 
-Documentation draft; screenshots and teammate permission pending. No license has been selected.
+This project is intended for educational purposes and authorised network security assessments only.
+
+## Project Lead
+
+**Suryansh Singh Parihar**
+
+Bachelor of Computer Applications (BCA)
+
+Interests: Cybersecurity, Computer Science, Network Security and Software Development.
